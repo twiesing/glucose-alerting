@@ -1,0 +1,37 @@
+services:
+  asterisk:
+    build:
+      context: .
+      target: asterisk
+    container_name: glucose-asterisk
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+      - SYS_RESOURCE
+    env_file:
+      - .env
+    volumes:
+      - ./asterisk:/etc/asterisk
+      - asterisk-spool:/var/spool/asterisk
+      - asterisk-sounds:/var/lib/asterisk/sounds/custom
+
+  api:
+    build:
+      context: .
+      target: api
+    container_name: glucose-api
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - asterisk-spool:/var/spool/asterisk:ro
+    depends_on:
+      - asterisk
+
+volumes:
+  asterisk-spool:
+  asterisk-sounds:

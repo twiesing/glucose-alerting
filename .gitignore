@@ -1,0 +1,13 @@
+.env
+*.wav
+*.gsm
+*.log
+.DS_Store
+.idea/
+.vscode/
+agi/dist
+agi/node_modules
+api/dist
+api/node_modules
+memory
+scripts
